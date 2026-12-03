@@ -2,7 +2,9 @@ import sys, json, numpy as np, soundfile as sf
 from kokoro_onnx import Kokoro
 # usage: tts.py lines.json out_prefix voice speed
 lines = json.load(open(sys.argv[1])); out = sys.argv[2]; voice = sys.argv[3] if len(sys.argv)>3 else 'am_michael'; speed=float(sys.argv[4]) if len(sys.argv)>4 else 1.0
-k = Kokoro('/home/claude/kokoro/kokoro-v1.0.onnx', '/home/claude/kokoro/voices-v1.0.bin')
+import os
+MODEL_DIR = os.environ.get('KOKORO_DIR', os.path.join(os.path.dirname(__file__), '..', 'kokoro'))
+k = Kokoro(os.path.join(MODEL_DIR, 'kokoro-v1.0.onnx'), os.path.join(MODEL_DIR, 'voices-v1.0.bin'))
 chunks=[]; timings=[]; t=0.0; gap=0.28
 for i, line in enumerate(lines):
     audio, sr = k.create(line, voice=voice, speed=speed, lang='en-us')
