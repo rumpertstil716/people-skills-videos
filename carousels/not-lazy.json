@@ -1,0 +1,15 @@
+{
+  "name": "not-lazy",
+  "out": "out/not-lazy",
+  "handle": "@zqaiconsulting",
+  "theme": {"bg": "#14110f", "ink": "#f3ece2", "muted": "#a99f92", "accent": "#e8a33d"},
+  "slides": [
+    {"kicker": "Read this if you feel stuck", "title": "You're not lazy.<br><em>You're overwhelmed.</em>", "size": 128},
+    {"title": "You wake up and decide to fix <em>everything.</em>", "body": "Gym. Diet. Reading. Budget. Side hustle. Sleep schedule. <b>All starting today.</b>"},
+    {"title": "By 3pm you're drained.", "body": "By 9pm you've done none of it. So you scroll, feel guilty, and tell yourself <b>“I'm just lazy.”</b>"},
+    {"title": "Motivation is a <em>feeling.</em><br>Feelings leave.", "body": "That's not a character flaw. That's just how feelings work. <b>Systems are what stay.</b>"},
+    {"kicker": "The fix", "title": "Pick <em>one</em> thing.<br>Make it tiny.", "body": "2 push-ups. 1 page. 5 minutes. So small it feels almost stupid. <b>That's the point.</b>"},
+    {"title": "Then do it again <em>tomorrow.</em>", "body": "Small + daily beats big + someday. <b>Every single time.</b> Day 30 you won't recognise yourself."},
+    {"title": "You don't need a new life.<br><em>You need a day one.</em>", "cta": "Save this for the day you need it", "size": 96}
+  ]
+}

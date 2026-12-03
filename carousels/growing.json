@@ -1,0 +1,16 @@
+{
+  "name": "quiet-growth",
+  "out": "out/quiet-growth",
+  "handle": "@zqaiconsulting",
+  "theme": {"bg": "#e9e2d6", "ink": "#1d1a17", "muted": "#6e655b", "accent": "#9a4a2c"},
+  "slides": [
+    {"kicker": "Nobody claps for these", "title": "6 signs you're growing <em>quietly.</em>", "size": 124},
+    {"num": "01", "title": "You stopped explaining yourself to people who've already decided who you are."},
+    {"num": "02", "title": "You can say <em>“I was wrong”</em> without it ruining your whole day."},
+    {"num": "03", "title": "You leave a conversation without needing the <em>last word.</em>"},
+    {"num": "04", "title": "You notice you're triggered <em>before</em> you react."},
+    {"num": "05", "title": "You rest without feeling like you have to <em>earn it.</em>"},
+    {"num": "06", "title": "You're proud of progress <em>nobody else can see.</em>"},
+    {"title": "Growth is usually quiet.<br><em>Keep going anyway.</em>", "cta": "Send this to someone who's growing", "size": 100}
+  ]
+}
