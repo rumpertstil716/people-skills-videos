@@ -1,0 +1,27 @@
+{
+  "name": "people-skills-videos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reusable Remotion template for animated people-skills Reels / Shorts",
+  "scripts": {
+    "fetch-audio": "node scripts/fetch-audio.mjs",
+    "dev": "node scripts/fetch-audio.mjs && remotion studio",
+    "render:video1": "node scripts/fetch-audio.mjs && remotion render StopDefendingYourself out/video1.mp4",
+    "transcribe:video1": "node scripts/transcribe.mjs video1",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.0",
+    "@remotion/google-fonts": "^4.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "^4.0.0"
+  },
+  "optionalDependencies": {
+    "@remotion/install-whisper-cpp": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "typescript": "^5.6.0"
+  }
+}
