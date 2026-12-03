@@ -30,7 +30,11 @@ Style: motivational, reflective AND entertaining; a relatable mini-story with th
 9. Copy to videos/DATE-kebab-title.mp4, add a TOPICS.md row, commit, push to main.
 
 ## Post
-- Video URL: https://raw.githubusercontent.com/rumpertstil716/people-skills-videos/main/videos/<file>
+- Video URL: use the pushed commit's full SHA (`git rev-parse HEAD`), never `main` (GitHub caches `main`
+  links for minutes and Buffer gets a 404):
+  https://raw.githubusercontent.com/rumpertstil716/people-skills-videos/<SHA>/videos/<file>
+  Confirm it returns HTTP 200 with curl -I before posting. Never delete or rename files in videos/:
+  scheduled posts point at them.
 - Buffer: organization 6b0f78d25cb857fdbc13e2f5, Instagram channel 6b0f7be18541f09ecb14883e.
   create_post with type reel, shouldShareToFeed true, isAiGenerated true, schedulingType automatic,
   mode customScheduled, dueAt DATE 18:47 America/Edmonton (if already past, shareNow).
