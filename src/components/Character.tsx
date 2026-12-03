@@ -25,6 +25,9 @@ const POSES: Record<Pose, PoseShape> = {
 	armsCrossed: {frontArm: 10, backArm: -10, shoulderLift: 4, lean: -3, headTilt: -3, crossed: 1, nod: 0, shake: 0},
 	nodding: {frontArm: 12, backArm: -12, shoulderLift: 0, lean: 0, headTilt: 0, crossed: 0, nod: 1, shake: 0},
 	angry: {frontArm: -38, backArm: 38, shoulderLift: 8, lean: 6, headTilt: -2, crossed: 0, nod: 0, shake: 1},
+	holdPhone: {frontArm: -58, backArm: -8, shoulderLift: 6, lean: 6, headTilt: 10, crossed: 0, nod: 0, shake: 0},
+	lift: {frontArm: -168, backArm: -12, shoulderLift: 4, lean: -2, headTilt: -4, crossed: 0, nod: 0, shake: 0.25},
+	flex: {frontArm: -150, backArm: 150, shoulderLift: 0, lean: 0, headTilt: -4, crossed: 0, nod: 0, shake: 0},
 };
 
 type MoodShape = {
@@ -84,6 +87,10 @@ export const Character: React.FC<Props> = ({
 	const pose = blend(POSES[prevState.pose], POSES[state.pose], progress);
 	const mood = blend(MOODS[prevState.mood], MOODS[state.mood], progress);
 	const opacity = mix(prevState.visible === false ? 0 : 1, state.visible === false ? 0 : 1, progress);
+	const muscle = mix(prevState.muscle ?? 0, state.muscle ?? 0, progress);
+	const prop = progress > 0.5 ? state.prop : prevState.prop;
+	const armW = 46 + 22 * muscle;
+	const bodyW = 180 + 70 * muscle;
 
 	if (opacity <= 0.001) {
 		return null;
@@ -109,17 +116,41 @@ export const Character: React.FC<Props> = ({
 	const eyeScale = blinkFrame < 4 ? interpolate(blinkFrame, [0, 2, 4], [1, 0.1, 1]) : 1;
 
 	const shoulderY = 300 - pose.shoulderLift;
-	const frontShoulder = {x: 250, y: shoulderY};
-	const backShoulder = {x: 110, y: shoulderY};
+	const frontShoulder = {x: 250 + 35 * muscle, y: shoulderY};
+	const backShoulder = {x: 110 - 35 * muscle, y: shoulderY};
 
-	const arm = (angle: number, shoulder: {x: number; y: number}, fill: string, raisedPalm: boolean) => (
+	const propEl = (kind: 'phone' | 'dumbbell' | undefined) => {
+		if (kind === 'phone') {
+			return (
+				<g transform="translate(0 176) rotate(90)">
+					<rect x={-24} y={-40} width={48} height={80} rx={10} fill="#111827" />
+					<rect x={-19} y={-34} width={38} height={66} rx={6} fill="#7dd3fc" />
+					<circle cx={0} cy={0} r={70} fill="#7dd3fc" opacity={0.12} />
+				</g>
+			);
+		}
+		if (kind === 'dumbbell') {
+			return (
+				<g transform="translate(0 176)">
+					<rect x={-58} y={-8} width={116} height={16} rx={8} fill="#9ca3af" />
+					<rect x={-70} y={-34} width={24} height={68} rx={8} fill="#1f2937" />
+					<rect x={46} y={-34} width={24} height={68} rx={8} fill="#1f2937" />
+				</g>
+			);
+		}
+		return null;
+	};
+
+	const arm = (angle: number, shoulder: {x: number; y: number}, fill: string, raisedPalm: boolean, held?: 'phone' | 'dumbbell') => (
 		<g transform={`translate(${shoulder.x} ${shoulder.y}) rotate(${angle})`}>
-			<rect x={-23} y={-10} width={46} height={170} rx={23} fill={fill} />
-			{raisedPalm ? (
+			<rect x={-armW / 2} y={-10} width={armW} height={170} rx={armW / 2} fill={fill} />
+			{muscle > 0.05 && <ellipse cx={0} cy={60} rx={armW / 2 + 8 * muscle} ry={34 + 6 * muscle} fill={fill} />}
+			{raisedPalm && !held ? (
 				<rect x={-26} y={150} width={52} height={60} rx={22} fill={COLORS.skin} />
 			) : (
-				<circle cx={0} cy={172} r={27} fill={COLORS.skin} />
+				<circle cx={0} cy={172} r={27 + 4 * muscle} fill={COLORS.skin} />
 			)}
+			{propEl(held)}
 		</g>
 	);
 
@@ -165,13 +196,16 @@ export const Character: React.FC<Props> = ({
 
 					{/* Body */}
 					<g transform={`translate(180 520) scale(1 ${1 + breathe}) translate(-180 -520)`}>
-						<rect x={90} y={250} width={180} height={280} rx={84} fill={shirt} />
+						<rect x={180 - bodyW / 2} y={250} width={bodyW} height={280} rx={84} fill={shirt} />
+						{muscle > 0.05 && (
+							<path d={`M ${200 - 10} 330 Q ${200 + 30 * muscle} ${340} ${200 + 50 * muscle} 330`} stroke={shirtShade} strokeWidth={6} fill="none" opacity={muscle} />
+						)}
 						<rect x={150} y={250} width={60} height={22} rx={11} fill={COLORS.skinShade} />
 					</g>
 
 					{/* Front arm */}
 					<g opacity={looseOpacity}>
-						{arm(pose.frontArm + armSwing, frontShoulder, shirt, pose.frontArm < -120)}
+						{arm(pose.frontArm + armSwing, frontShoulder, shirt, pose.frontArm < -120, prop)}
 					</g>
 
 					{/* Crossed arms */}
@@ -186,14 +220,26 @@ export const Character: React.FC<Props> = ({
 					<g transform={`translate(180 ${150 - pose.shoulderLift * 0.4 + nodY}) rotate(${pose.headTilt})`}>
 						{!isCalm && <rect x={-108} y={-70} width={216} height={170} rx={70} fill={hair} />}
 						<circle cx={0} cy={0} r={100} fill={COLORS.skin} />
-						<path
-							d={
-								isCalm
-									? 'M -99 -14 C -104 -118 104 -118 99 -14 C 72 -60 -50 -66 -99 -14 Z'
-									: 'M -103 -4 C -110 -124 110 -124 103 -4 C 80 -70 -40 -78 -103 -4 Z'
-							}
-							fill={hair}
-						/>
+						{isCalm ? (
+							<>
+								{/* Short textured cut: full cap, sideburn and a quiff */}
+								<path
+									d="M -106 6 C -116 -74 -70 -128 0 -124 C 64 -134 120 -92 107 -6 C 99 -38 88 -56 66 -62 C 42 -48 2 -44 -28 -62 C -52 -48 -82 -36 -106 6 Z"
+									fill={hair}
+								/>
+								<path d="M -34 -112 C -14 -152 44 -156 66 -118 C 40 -128 0 -124 -34 -112 Z" fill={hair} />
+								<rect x={-106} y={-20} width={22} height={58} rx={10} fill={hair} />
+							</>
+						) : (
+							<>
+								{/* Longer hair with full bangs and a side lock */}
+								<path
+									d="M -110 14 C -122 -90 -42 -134 20 -128 C 94 -124 124 -70 110 4 C 102 -26 92 -44 72 -52 C 42 -34 -10 -38 -42 -58 C -62 -40 -92 -18 -110 14 Z"
+									fill={hair}
+								/>
+								<rect x={-114} y={-30} width={44} height={128} rx={22} fill={hair} />
+							</>
+						)}
 						{/* Ear */}
 						<circle cx={-88} cy={10} r={18} fill={COLORS.skinShade} />
 

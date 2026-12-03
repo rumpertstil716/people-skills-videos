@@ -1,0 +1,522 @@
+[
+ {
+  "text": "This",
+  "startMs": 20,
+  "endMs": 239
+ },
+ {
+  "text": "is",
+  "startMs": 239,
+  "endMs": 378
+ },
+ {
+  "text": "you.",
+  "startMs": 378,
+  "endMs": 558
+ },
+ {
+  "text": "Level",
+  "startMs": 677,
+  "endMs": 936
+ },
+ {
+  "text": "1.",
+  "startMs": 936,
+  "endMs": 1035
+ },
+ {
+  "text": "Phone",
+  "startMs": 1790,
+  "endMs": 2095
+ },
+ {
+  "text": "at",
+  "startMs": 2095,
+  "endMs": 2259
+ },
+ {
+  "text": "2",
+  "startMs": 2259,
+  "endMs": 2377
+ },
+ {
+  "text": "AM",
+  "startMs": 2377,
+  "endMs": 2541
+ },
+ {
+  "text": "Skipping",
+  "startMs": 2541,
+  "endMs": 2987
+ },
+ {
+  "text": "the",
+  "startMs": 2987,
+  "endMs": 3198
+ },
+ {
+  "text": "gym",
+  "startMs": 3198,
+  "endMs": 3409
+ },
+ {
+  "text": "again.",
+  "startMs": 3409,
+  "endMs": 3714
+ },
+ {
+  "text": "Telling",
+  "startMs": 3855,
+  "endMs": 4254
+ },
+ {
+  "text": "yourself,",
+  "startMs": 4254,
+  "endMs": 4700
+ },
+ {
+  "text": "tomorrow.",
+  "startMs": 4770,
+  "endMs": 5216
+ },
+ {
+  "text": "But",
+  "startMs": 5967,
+  "endMs": 6140
+ },
+ {
+  "text": "here's",
+  "startMs": 6140,
+  "endMs": 6428
+ },
+ {
+  "text": "what",
+  "startMs": 6428,
+  "endMs": 6639
+ },
+ {
+  "text": "nobody",
+  "startMs": 6639,
+  "endMs": 6928
+ },
+ {
+  "text": "tells",
+  "startMs": 6928,
+  "endMs": 7177
+ },
+ {
+  "text": "you.",
+  "startMs": 7177,
+  "endMs": 7350
+ },
+ {
+  "text": "Life",
+  "startMs": 7791,
+  "endMs": 8031
+ },
+ {
+  "text": "is",
+  "startMs": 8031,
+  "endMs": 8184
+ },
+ {
+  "text": "a",
+  "startMs": 8184,
+  "endMs": 8293
+ },
+ {
+  "text": "game.",
+  "startMs": 8293,
+  "endMs": 8533
+ },
+ {
+  "text": "And",
+  "startMs": 8664,
+  "endMs": 8860
+ },
+ {
+  "text": "every",
+  "startMs": 8860,
+  "endMs": 9144
+ },
+ {
+  "text": "day",
+  "startMs": 9144,
+  "endMs": 9340
+ },
+ {
+  "text": "you",
+  "startMs": 9340,
+  "endMs": 9536
+ },
+ {
+  "text": "show",
+  "startMs": 9536,
+  "endMs": 9776
+ },
+ {
+  "text": "up,",
+  "startMs": 9776,
+  "endMs": 9929
+ },
+ {
+  "text": "you",
+  "startMs": 9995,
+  "endMs": 10191
+ },
+ {
+  "text": "earn",
+  "startMs": 10191,
+  "endMs": 10431
+ },
+ {
+  "text": "XP.",
+  "startMs": 10431,
+  "endMs": 10584
+ },
+ {
+  "text": "Day",
+  "startMs": 11206,
+  "endMs": 11431
+ },
+ {
+  "text": "1.",
+  "startMs": 11431,
+  "endMs": 11556
+ },
+ {
+  "text": "It's",
+  "startMs": 11705,
+  "endMs": 11980
+ },
+ {
+  "text": "awkward.",
+  "startMs": 11980,
+  "endMs": 12404
+ },
+ {
+  "text": "You",
+  "startMs": 12554,
+  "endMs": 12779
+ },
+ {
+  "text": "have",
+  "startMs": 12779,
+  "endMs": 13054
+ },
+ {
+  "text": "no",
+  "startMs": 13054,
+  "endMs": 13228
+ },
+ {
+  "text": "idea",
+  "startMs": 13228,
+  "endMs": 13503
+ },
+ {
+  "text": "what",
+  "startMs": 13503,
+  "endMs": 13778
+ },
+ {
+  "text": "you're",
+  "startMs": 13778,
+  "endMs": 14152
+ },
+ {
+  "text": "doing.",
+  "startMs": 14152,
+  "endMs": 14477
+ },
+ {
+  "text": "+10",
+  "startMs": 14626,
+  "endMs": 14801
+ },
+ {
+  "text": "XP.",
+  "startMs": 14801,
+  "endMs": 14976
+ },
+ {
+  "text": "Day",
+  "startMs": 15527,
+  "endMs": 15718
+ },
+ {
+  "text": "7.",
+  "startMs": 15718,
+  "endMs": 15824
+ },
+ {
+  "text": "You're",
+  "startMs": 15951,
+  "endMs": 16269
+ },
+ {
+  "text": "sore.",
+  "startMs": 16269,
+  "endMs": 16503
+ },
+ {
+  "text": "You",
+  "startMs": 16630,
+  "endMs": 16821
+ },
+ {
+  "text": "want",
+  "startMs": 16821,
+  "endMs": 17054
+ },
+ {
+  "text": "to",
+  "startMs": 17054,
+  "endMs": 17203
+ },
+ {
+  "text": "quit.",
+  "startMs": 17203,
+  "endMs": 17436
+ },
+ {
+  "text": "You",
+  "startMs": 17563,
+  "endMs": 17754
+ },
+ {
+  "text": "don't.",
+  "startMs": 17754,
+  "endMs": 18030
+ },
+ {
+  "text": "+50.",
+  "startMs": 18157,
+  "endMs": 18306
+ },
+ {
+  "text": "Day",
+  "startMs": 18803,
+  "endMs": 19007
+ },
+ {
+  "text": "30.",
+  "startMs": 19007,
+  "endMs": 19165
+ },
+ {
+  "text": "Your",
+  "startMs": 19301,
+  "endMs": 19550
+ },
+ {
+  "text": "shirts",
+  "startMs": 19550,
+  "endMs": 19889
+ },
+ {
+  "text": "fit",
+  "startMs": 19889,
+  "endMs": 20093
+ },
+ {
+  "text": "different.",
+  "startMs": 20093,
+  "endMs": 20569
+ },
+ {
+  "text": "People",
+  "startMs": 20704,
+  "endMs": 21044
+ },
+ {
+  "text": "start",
+  "startMs": 21044,
+  "endMs": 21338
+ },
+ {
+  "text": "asking",
+  "startMs": 21338,
+  "endMs": 21678
+ },
+ {
+  "text": "what",
+  "startMs": 21678,
+  "endMs": 21927
+ },
+ {
+  "text": "changed.",
+  "startMs": 21927,
+  "endMs": 22311
+ },
+ {
+  "text": "Day",
+  "startMs": 23060,
+  "endMs": 23391
+ },
+ {
+  "text": "100.",
+  "startMs": 23391,
+  "endMs": 23721
+ },
+ {
+  "text": "Level",
+  "startMs": 25070,
+  "endMs": 25394
+ },
+ {
+  "text": "up!",
+  "startMs": 25394,
+  "endMs": 25569
+ },
+ {
+  "text": "Same",
+  "startMs": 26439,
+  "endMs": 26660
+ },
+ {
+  "text": "kid.",
+  "startMs": 26660,
+  "endMs": 26841
+ },
+ {
+  "text": "Different",
+  "startMs": 26961,
+  "endMs": 27383
+ },
+ {
+  "text": "decisions.",
+  "startMs": 27383,
+  "endMs": 27805
+ },
+ {
+  "text": "The",
+  "startMs": 28472,
+  "endMs": 28671
+ },
+ {
+  "text": "version",
+  "startMs": 28671,
+  "endMs": 29048
+ },
+ {
+  "text": "of",
+  "startMs": 29048,
+  "endMs": 29203
+ },
+ {
+  "text": "you",
+  "startMs": 29203,
+  "endMs": 29402
+ },
+ {
+  "text": "that",
+  "startMs": 29402,
+  "endMs": 29646
+ },
+ {
+  "text": "you",
+  "startMs": 29646,
+  "endMs": 29845
+ },
+ {
+  "text": "want",
+  "startMs": 29845,
+  "endMs": 30089
+ },
+ {
+  "text": "to",
+  "startMs": 30089,
+  "endMs": 30244
+ },
+ {
+  "text": "be",
+  "startMs": 30244,
+  "endMs": 30399
+ },
+ {
+  "text": "is",
+  "startMs": 30399,
+  "endMs": 30554
+ },
+ {
+  "text": "waiting",
+  "startMs": 30554,
+  "endMs": 30930
+ },
+ {
+  "text": "on",
+  "startMs": 30930,
+  "endMs": 31085
+ },
+ {
+  "text": "the",
+  "startMs": 31085,
+  "endMs": 31285
+ },
+ {
+  "text": "other",
+  "startMs": 31285,
+  "endMs": 31573
+ },
+ {
+  "text": "side",
+  "startMs": 31573,
+  "endMs": 31816
+ },
+ {
+  "text": "of",
+  "startMs": 31816,
+  "endMs": 31971
+ },
+ {
+  "text": "day",
+  "startMs": 31971,
+  "endMs": 32170
+ },
+ {
+  "text": "1.",
+  "startMs": 32170,
+  "endMs": 32281
+ },
+ {
+  "text": "So",
+  "startMs": 32816,
+  "endMs": 32961
+ },
+ {
+  "text": "are",
+  "startMs": 32961,
+  "endMs": 33146
+ },
+ {
+  "text": "you",
+  "startMs": 33146,
+  "endMs": 33332
+ },
+ {
+  "text": "starting",
+  "startMs": 33332,
+  "endMs": 33724
+ },
+ {
+  "text": "today?",
+  "startMs": 33724,
+  "endMs": 33993
+ },
+ {
+  "text": "Comment,",
+  "startMs": 34117,
+  "endMs": 34467
+ },
+ {
+  "text": "day",
+  "startMs": 34529,
+  "endMs": 34715
+ },
+ {
+  "text": "1.",
+  "startMs": 34715,
+  "endMs": 34818
+ }
+]

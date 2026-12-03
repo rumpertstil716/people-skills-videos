@@ -9,7 +9,10 @@ export type Pose =
 	| 'raisedPalm'
 	| 'armsCrossed'
 	| 'nodding'
-	| 'angry';
+	| 'angry'
+	| 'holdPhone'
+	| 'lift'
+	| 'flex';
 
 export type Mood = 'neutral' | 'tense' | 'angry' | 'happy' | 'soft' | 'thinking';
 
@@ -20,7 +23,24 @@ export type CharacterState = {
 	mood: Mood;
 	/** Default true. */
 	visible?: boolean;
+	/** 0 = skinny, 1 = jacked. Blends between scenes. */
+	muscle?: number;
+	/** Something held in the front hand. */
+	prop?: 'phone' | 'dumbbell';
 };
+
+export type BackgroundKind = 'plain' | 'bedroom' | 'gym' | 'sunrise' | 'game' | 'spotlight';
+
+export type Hud = {
+	level: number;
+	/** XP bar fill 0..1 at the end of the fill animation. */
+	xp: number;
+	/** XP bar fill at the start of the scene (defaults to xp). */
+	from?: number;
+	fillAt?: number;
+};
+
+export type SfxKind = 'whoosh' | 'hit' | 'levelup' | 'pop' | 'xp';
 
 export type BubbleKind = 'neutral' | 'wrong' | 'right';
 
@@ -70,6 +90,15 @@ export type Scene = {
 	slam?: Slam;
 	calm: CharacterState;
 	other: CharacterState;
+	bg?: BackgroundKind;
+	/** Text on the bedroom clock, e.g. "2:00 AM". */
+	clock?: string;
+	hud?: Hud;
+	xp?: {text: string; at: number; who?: Speaker};
+	burst?: {text: string; at: number};
+	camera?: 'punch' | 'shake' | 'slowZoom';
+	flash?: boolean;
+	sfx?: {kind: SfxKind; at: number; volume?: number}[];
 };
 
 export type CaptionWord = {
