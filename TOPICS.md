@@ -2,7 +2,7 @@
 
 | Date | Video id | Topic | Category | Hook | Instagram post |
 | --- | --- | --- | --- | --- | --- |
-| 2026-12-03 | TwoMinuteGymRule | Skipping the gym / waiting for motivation | Discipline & habits | "Be honest. How many times have you said I'll start the gym next week?" | scheduled 6:47 pm |
+| 2026-12-03 | TwoMinuteGymRule | Skipping the gym / waiting for motivation | Discipline & habits | "Be honest. How many times have you said I'll start the gym next week?" | scheduled 6:47 pm (v2 file, clearer audio) |
 | 2026-12-03 | StopDefendingYourself | Getting defensive when criticised | People skills | "STOP defending yourself" | https://www.instagram.com/reel/DgfnSRtB6T6/ |
 
 ## Topic pool (rotate categories: people skills, discipline & habits, confidence, relationships, work life)

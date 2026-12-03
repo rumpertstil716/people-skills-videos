@@ -7,11 +7,7 @@ export const video2: VideoScript = {
 	title: "You Don't Need Motivation (The 2-Minute Rule)",
 	durationSeconds: 34.4,
 	voiceover: {file: 'video2-voiceover.mp3', volume: 1},
-	music: {
-		file: 'video1-music.mp3',
-		url: 'https://ai-music-tracks.s3.us-east-1.amazonaws.com/66aa428f-a186-4de8-bff6-c72483534524/75b11eb4-4b34-4d5b-a31b-61d1c2d409e9.mp3',
-		volume: 0.13,
-	},
+	music: {file: 'music-lofi-1.mp3', volume: 0.12},
 	captions,
 	scenes: [
 		{
