@@ -29,7 +29,7 @@ export type CharacterState = {
 	prop?: 'phone' | 'dumbbell';
 };
 
-export type BackgroundKind = 'plain' | 'bedroom' | 'gym' | 'sunrise' | 'game' | 'spotlight';
+export type BackgroundKind = 'plain' | 'bedroom' | 'gym' | 'sunrise' | 'game' | 'spotlight' | 'stage';
 
 export type Hud = {
 	level: number;

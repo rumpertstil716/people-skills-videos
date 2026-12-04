@@ -172,6 +172,49 @@ const Spotlight: React.FC = () => (
 	</>
 );
 
+const Stage: React.FC = () => {
+	const frame = useCurrentFrame();
+	const sway = Math.sin(frame / 40) * 6;
+	const seats = (y: number, n: number, w: number, op: number) =>
+		Array.from({length: n}).map((_, i) => {
+			const x = (WIDTH - n * w) / 2 + i * w;
+			return <path key={`${y}-${i}`} d={`M${x + 6} ${y + 70} L${x + 6} ${y + 18} Q${x + 6} ${y} ${x + 24} ${y} L${x + w - 24} ${y} Q${x + w - 6} ${y} ${x + w - 6} ${y + 18} L${x + w - 6} ${y + 70} Z`} fill="#1a1013" opacity={op} />;
+		});
+	return (
+		<>
+			<defs>
+				<radialGradient id="stageSpot" cx="0.5" cy="0.62" r="0.55">
+					<stop offset="0" stopColor="#ffe9c4" stopOpacity="0.30" />
+					<stop offset="1" stopColor="#ffe9c4" stopOpacity="0" />
+				</radialGradient>
+				<linearGradient id="curtain" x1="0" y1="0" x2="1" y2="0">
+					<stop offset="0" stopColor="#3b0d17" />
+					<stop offset="0.5" stopColor="#6b1a2a" />
+					<stop offset="1" stopColor="#3b0d17" />
+				</linearGradient>
+			</defs>
+			<rect width={WIDTH} height={HEIGHT} fill="#0d0a0c" />
+			<rect width={WIDTH} height={HEIGHT} fill="url(#stageSpot)" />
+			{/* curtains */}
+			{[0, 1, 2].map((i) => (
+				<rect key={`l${i}`} x={-40 + i * 46} y={0} width={70} height={1600} fill="url(#curtain)" transform={`skewX(${sway * 0.1})`} opacity={0.95} />
+			))}
+			{[0, 1, 2].map((i) => (
+				<rect key={`r${i}`} x={WIDTH - 30 - i * 46} y={0} width={70} height={1600} fill="url(#curtain)" transform={`skewX(${-sway * 0.1})`} opacity={0.95} />
+			))}
+			<rect x={0} y={0} width={WIDTH} height={60} fill="#4a1220" />
+			{/* stage floor */}
+			<rect x={0} y={1560} width={WIDTH} height={60} fill="#2a1a14" />
+			<ellipse cx={WIDTH / 2} cy={1566} rx={420} ry={34} fill="#ffe9c4" opacity={0.10} />
+			{/* empty seats */}
+			<rect x={0} y={1620} width={WIDTH} height={HEIGHT - 1620} fill="#08060a" />
+			{seats(1650, 9, 120, 0.9)}
+			{seats(1745, 8, 138, 0.95)}
+			{seats(1845, 7, 160, 1)}
+		</>
+	);
+};
+
 export const Background: React.FC<{kind?: BackgroundKind; clock?: string}> = ({kind = 'plain', clock}) => {
 	const {fps} = useVideoConfig();
 	void fps;
@@ -185,6 +228,7 @@ export const Background: React.FC<{kind?: BackgroundKind; clock?: string}> = ({k
 			{kind === 'sunrise' && <Sunrise />}
 			{kind === 'game' && <Game />}
 			{kind === 'spotlight' && <Spotlight />}
+			{kind === 'stage' && <Stage />}
 			{(kind === 'bedroom' || kind === 'game') && <Stars count={kind === 'game' ? 40 : 0} seed={3} />}
 		</svg>
 	);
