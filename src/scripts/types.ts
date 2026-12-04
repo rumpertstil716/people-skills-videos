@@ -84,6 +84,8 @@ export type Scene = {
 	/** Start time in seconds from the start of the video. */
 	start: number;
 	label?: Label;
+	/** override headline block top (px); covers use ~330 so text survives the 3:4 grid crop */
+	headlineTop?: number;
 	badge?: {value: number; at?: number};
 	headlines?: Headline[];
 	bubble?: Bubble;

@@ -16,6 +16,7 @@ export const video4: VideoScript = {
 			bg: 'spotlight',
 			camera: 'slowZoom',
 			headlines: [
+				{text: '6 SIGNS YOU\'RE GROWING QUIETLY', size: 52, color: COLORS.accent, at: 0},
 				{text: 'Nobody throws you', size: 92, at: 0.1},
 				{text: 'a party for this.', size: 92, at: 0.9},
 			],
@@ -32,15 +33,17 @@ export const video4: VideoScript = {
 		},
 		{
 			start: 6.94,
+			camera: 'slowZoom',
 			flash: true,
 			badge: {value: 1, at: 0},
-			headlines: [{text: 'Stop explaining yourself', size: 84, at: 0.4}],
+			headlines: [{text: 'You stopped explaining yourself', size: 84, at: 0.4}],
 			bubble: {from: 'other', text: 'You ALWAYS do this!', kind: 'wrong', at: 1.0},
 			calm: {pose: 'relaxed', mood: 'soft'},
 			other: {pose: 'pointing', mood: 'angry'},
 		},
 		{
 			start: 12.85,
+			camera: 'slowZoom',
 			flash: true,
 			badge: {value: 2, at: 0},
 			headlines: [{text: 'Say "I was wrong"', size: 90, at: 0.3}],
@@ -50,6 +53,7 @@ export const video4: VideoScript = {
 		},
 		{
 			start: 18.95,
+			camera: 'slowZoom',
 			flash: true,
 			badge: {value: 3, at: 0},
 			headlines: [{text: 'Let them have the last word', size: 80, at: 0.3}],
@@ -76,6 +80,7 @@ export const video4: VideoScript = {
 		},
 		{
 			start: 30.44,
+			camera: 'slowZoom',
 			bg: 'bedroom',
 			clock: '9:30 PM',
 			flash: true,
@@ -123,6 +128,20 @@ export const video4: VideoScript = {
 			headlines: [{text: 'Which one are you?', size: 96, at: 0}],
 			slam: {text: 'COMMENT 1–6', at: 0.6, color: COLORS.accent, size: 140},
 			calm: {pose: 'pointing', mood: 'happy'},
+			other: hidden,
+		},
+		{
+			// cover frame for the Instagram thumbnail (Buffer thumbnailOffset ~53.6 s)
+			start: 53.25,
+			headlineTop: 330,
+			bg: 'spotlight',
+			headlines: [
+				{text: '6 signs', size: 170, color: COLORS.accent, at: 0},
+				{text: "you're growing", size: 120, at: 0},
+				{text: 'quietly.', size: 120, at: 0},
+				{text: '(nobody claps for these)', size: 60, color: COLORS.muted, at: 0},
+			],
+			calm: {pose: 'flex', mood: 'happy'},
 			other: hidden,
 		},
 	],

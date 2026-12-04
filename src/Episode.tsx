@@ -19,7 +19,7 @@ const SceneOverlay: React.FC<{scene: Scene}> = ({scene}) => {
 		<AbsoluteFill>
 			{scene.label && <WrongRightLabel label={scene.label} />}
 			{scene.badge && <NumberBadge value={scene.badge.value} at={scene.badge.at} top={hasLabel ? 300 : 200} />}
-			{scene.headlines && <Headlines items={scene.headlines} top={scene.badge ? 430 : hasLabel ? 300 : 180} />}
+			{scene.headlines && <Headlines items={scene.headlines} top={scene.headlineTop ?? (scene.badge ? 430 : hasLabel ? 300 : 180)} />}
 			{scene.slam && <Slam slam={scene.slam} />}
 			{scene.bubble && <SpeechBubble bubble={scene.bubble} />}
 			{scene.hud && <Hud hud={scene.hud} />}

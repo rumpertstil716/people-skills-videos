@@ -110,7 +110,7 @@ def fx(sig, t0, pan=0.0):
     i = int(t0 * SR); k = min(len(sig), N - i)
     if k > 0: FX[0, i:i + k] += sig[:k] * l; FX[1, i:i + k] += sig[:k] * r
 for j, li in enumerate(C.get('chimes', [])):
-    fx(bell(PENTA[min(j, len(PENTA) - 1)], 0.13), starts[li] - 0.04, 0.3 if j % 2 else -0.3)
+    fx(bell(PENTA[min(j, len(PENTA) - 1)], 0.085), starts[li] - 0.04, 0.3 if j % 2 else -0.3)
 if t_drop is not None:
     a = starts[max(0, drop - 1)]; rn = int((t_drop - a) * SR); rt = np.arange(rn) / SR
     fx(hp(rng.standard_normal(rn), 1800) * (rt / rt[-1]) ** 2.2 * 0.025, a)

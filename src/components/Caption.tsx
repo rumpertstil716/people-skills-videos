@@ -23,7 +23,15 @@ const toPages = (words: CaptionWord[]): Page[] => {
 		}
 		current.push(word);
 		if (current.length >= MAX_WORDS_PER_PAGE) {
-			flush();
+			// never end a page on a dangling short word ("a", "the", "to"...): carry it to the next page
+			const last = current[current.length - 1];
+			if (current.length > 1 && /^(a|an|the|to|of|and|for|in|on|at|my|your|is|be)$/i.test(last.text)) {
+				current.pop();
+				flush();
+				current.push(last);
+			} else {
+				flush();
+			}
 		}
 	});
 	flush();

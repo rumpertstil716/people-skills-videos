@@ -37,6 +37,11 @@ N = next number, ID = PascalCase id, DATE = today in America/Edmonton.
    (~5 min for 55 s).
 8. Extract 12+ frames (hook, every ~4 s, drop, payoff, CTA) and `ffmpeg -i out/videoN.mp4 -af ebur128=peak=true -f null -`
    for the reviewer (agent 6). Fix and re-render until every score ≥ 8 (max 2 rounds).
+8b. Cover: render the cover still (`npx remotion still ID out/videoN-cover.png --frame=<last frame - 10>`), draw the
+   3:4 crop box on a copy, and include it in the review. Buffer: video.metadata.thumbnailOffset = (durationSeconds - 0.4) * 1000.
+8c. Scorecard: a NEW blind Opus agent scores video + cover + caption + hashtags out of 100 with agents/7-scorecard.md.
+   Target 100; ship at ≥ 85 with no category below 70%; otherwise fix and re-score with another new agent (max 2 rounds).
+   Append the scorecard to SCORES.md (date, post, each category, total, fixes applied).
 9. Copy to videos/DATE-kebab-title.mp4, add a TOPICS.md row, commit, push to main.
 
 Fallback voice (Kokoro, free): lines to work/vN.json ("line|0.6" pauses), `python3 tools/tts.py work/vN.json work/vN am_fenrir 1.12`,
@@ -57,6 +62,7 @@ Briefs: agents/1 (topic + hooks) and agents/4 (copy); captions agents/5; review 
    the PNGs into carousels/ (names DATE-slug-01.png …), commit, push.
 
 ## Post (Buffer)
+- Carousels are scored with the same scorecard (slide 1 counts as the thumbnail; video section = the slides).
 - URLs: always use the pushed commit's full SHA (`git rev-parse HEAD`), never `main`:
   https://raw.githubusercontent.com/rumpertstil716/people-skills-videos/<SHA>/<path>. curl -I each → HTTP 200.
   Never delete or rename files in videos/ or carousels/: scheduled posts point at them.
