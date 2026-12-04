@@ -27,7 +27,8 @@
 ## Carousels posted (newest first)
 | Post date | File | Topic |
 | --- | --- | --- |
-| 2026-12-05 | quiet-growth | 6 signs you're growing quietly |
+| 2026-12-05 | 2026-12-05-overthinking-texts | Overthinking a text: 6 texts you can actually send (scheduled 12:13) |
+| (not posted) | quiet-growth | 6 signs you're growing quietly (made, never scheduled; same topic as the 2026-12-04 Reel) |
 | 2026-12-04 | not-lazy | You're not lazy, you're overwhelmed |
 
 ## Carousel topic pool

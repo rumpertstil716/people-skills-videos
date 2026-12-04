@@ -1,0 +1,17 @@
+{
+  "name": "2026-12-05-overthinking-texts",
+  "out": "out/2026-12-05-overthinking-texts",
+  "handle": "@zqaiconsulting",
+  "theme": {"bg": "#ece6dc", "ink": "#1b1a18", "muted": "#6a625a", "accent": "#2f5d8a", "body": "#3f3a35", "pfs": 46},
+  "slides": [
+    {"kicker": "6 texts you can actually send", "title": "Rewrote it<br><em>six times?</em>", "size": 200,
+     "bubble": "<s>sorry for the late reply!! 😅</s>", "bubble_label": "draft 7"},
+    {"num": "01", "top": 230, "title": "Instead of <em>“sorry for the late reply!!”</em>", "body": "Try <b>“hey, just saw this, thanks for waiting”</b>. Same message, way less panic. They probably weren’t counting the minutes."},
+    {"num": "02", "top": 230, "title": "Instead of rewriting it a <em>seventh time</em>", "body": "Read it out loud once. If it sounds like you, send it. <b>“haha yeah I’m down, what time?”</b> is a perfect text."},
+    {"num": "03", "top": 230, "title": "Instead of a cold <em>“k”</em> after deleting a paragraph", "body": "Send one true line from the paragraph you deleted: <b>“ok honestly I was kinda hoping we’d still go”</b>."},
+    {"num": "04", "top": 230, "title": "Instead of a long, guilty apology for <em>cancelling</em>", "body": "Try <b>“can’t make it tonight, sorry. thursday instead?”</b> One reason, one new plan. That’s enough."},
+    {"num": "05", "top": 230, "title": "Instead of staring at <em>“Seen”</em> and spiralling", "body": "Phone face down. Go do something else. If it’s been a day, just carry on: <b>“hey, no rush. still up for friday?”</b>"},
+    {"num": "06", "top": 230, "title": "Instead of <em>“no worries!”</em> when it’s not fine", "body": "Try <b>“honestly, that bothered me a bit. can we talk?”</b> One honest line usually beats a week of pretending."},
+    {"title": "Say the true thing once.<br><em>Then send it.</em>", "cta": "Send this to your overthinker friend", "note": "And save it for your next 2am draft.", "size": 100}
+  ]
+}
