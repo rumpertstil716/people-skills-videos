@@ -8,41 +8,43 @@ The bar: a viewer must WANT to keep watching, feel seen, and feel hyped to act t
 
 ## Setup (fresh cloud session)
 1. Clone this repo (push access), `npm ci`, `pip install --break-system-packages kokoro-onnx soundfile numpy scipy pillow`.
-2. Kokoro model (GitHub release, ~350 MB) into ./kokoro:
+2. Only if falling back to Kokoro: model (GitHub release, ~350 MB) into ./kokoro:
    `curl -L -o kokoro/kokoro-v1.0.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx`
    `curl -L -o kokoro/voices-v1.0.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin`
 
-## A. The Reel (model: src/scripts/video3.ts, the "level up" style)
+## A. The Reel
+Agents and their briefs: PROMPTING.md + agents/1..6 (fill every {{slot}} with real material before spawning).
+Models: src/scripts/video4.ts (reflective style) and src/scripts/video3.ts (hype level-up style).
 N = next number, ID = PascalCase id, DATE = today in America/Edmonton.
-1. Read TOPICS.md; pick a topic not used in the last 30 days and a different category from yesterday.
-2. Script: 10–12 short punchy lines, ~95–110 words, ~34 s. Rules for a script people finish:
-   - Line 1 (< 2 s) hooks with the viewer's own life ("This is you." / "Be honest." / a callout) — pattern interrupt.
-   - Show the painful "before" in concrete images (phone at 2 AM, skipped workout, fake smile).
-   - A twist line ("But here's what nobody tells you.").
-   - A game/progress frame: days, levels, XP, streaks, before/after — escalating build (Day 1 → 7 → 30 → 100 or similar).
-   - A payoff peak (LEVEL UP / transformation) with a big pause before it.
-   - One quotable line, then a call to comment ("Comment DAY 1").
-   - Plain words, second person, short sentences. Numbers as words for the voice ("Day thirty"), and "X P" for XP.
-   - No invented statistics, studies or quotes; no medical/legal/financial claims; no promises of results.
-   Add pauses with "line|0.6" (seconds) before big moments.
-3. Save lines to work/vN.json, then: `python3 tools/tts.py work/vN.json work/vN am_fenrir 1.12`
-4. Voice EQ (fixes muffled Kokoro):
-   `ffmpeg -y -i work/vN.wav -af "highpass=f=90,equalizer=f=250:t=o:w=1:g=-5,equalizer=f=3200:t=o:w=1.5:g=6,equalizer=f=7500:t=o:w=1:g=4,acompressor=threshold=-20dB:ratio=3:attack=5:release=80,loudnorm=I=-16:TP=-1.5:LRA=7" -b:a 192k public/videoN-voiceover.mp3`
-5. Captions: copy timings to a caption file with display text (digits, "XP", "2 AM"), then
-   `python3 tools/captions.py work/vN.cap.json src/scripts/videoN.captions.json`
-6. Original beat (never copyrighted music): `python3 tools/beat.py work/beatN.wav --length <total+1> --drop <first build line start> --riser <pre-peak line start> --drop2 <peak line start> --seed N`
-   then `ffmpeg -y -i work/beatN.wav -b:a 192k public/videoN-beat.mp3`. Music volume 0.12–0.15.
-7. Write src/scripts/videoN.ts modelled on video3.ts: one scene per line (start = line start). Use the visual kit EVERY video:
-   backgrounds (bedroom+clock, gym, sunrise, game, spotlight), HUD level + XP bar that fills, +XP popups, props (phone,
-   dumbbell), muscle growth, camera punch / shake / slowZoom, flash cuts, burst ("LEVEL UP!" or topic-specific win word),
-   slams, headlines (max ~6 words), SFX (whoosh on cuts, hit on slams, xp on popups, levelup on the peak).
-   Something must change on screen at least every 1.5 s. Characters have hair; keep Calm (blue) as "you".
-   Register it in src/scripts/index.ts.
-8. `npx tsc --noEmit`, render: `npx remotion render ID out/videoN.mp4 --browser-executable=/usr/bin/google-chrome --concurrency=2`
-9. Check 8 frames (text inside frame, nothing overlapping, audio present: `ffmpeg -i out/videoN.mp4 -af ebur128 -f null -`).
-10. Copy to videos/DATE-kebab-title.mp4, add a TOPICS.md row, commit, push to main.
+1. Topic + hook: agent 1. Script: agent 2 (JSON with lines, pauses, chimes, drop, swell, on_screen).
+   Review the script with the reviewer BEFORE spending credits on voice.
+2. Voice (vidIQ, premium): vidiq_voiceover_generate with voiceId "onwK4e9ZLuTAKqWW03F9" (Daniel, steady British
+   narrator) and scriptLines = the line texts (audio tags allowed). ~15–20 credits. Download every lines[i].audioUrl
+   to work/vN/lines/i.mp3.
+3. Music (vidIQ): vidiq_audio_generate, model "elevenlabs_music_v2_5", instrumental true, durationSeconds = estimated
+   length + 5 (max 60), a prompt describing the arc (intimate piano intro → warm groove under the list → build →
+   near-silence at the drop → big emotional swell → soft resolve; or for hype: dark trap/cinematic build → drop on the
+   level-up). Poll vidiq_job_poll, download to work/vN/music.mp3. 40 credits.
+   Credit guard: call vidiq_balance first. Below 120 credits: skip vidIQ music and use tools/beat.py or
+   tools/reflect_music.py. Below 40 or vidIQ tools missing: use Kokoro (old steps below) for the voice too.
+4. Mix: write work/vN.mix.json (see the docstring of tools/audio/vidiq_mix.py; "chimes", "drop", "swell" from agent 2;
+   "swell_src" = a loud, full part of the music, find it by RMS), run `python3 tools/audio/vidiq_mix.py work/vN.mix.json`,
+   then `ffmpeg -y -i work/vN.mix.wav -b:a 256k public/videoN-mix.mp3`. It prints voice-over-music dB per line
+   (want ≥ 9 on every line) and writes work/vN.timings.json + work/vN.cap.json.
+5. Captions: `cp work/vN.cap.json src/scripts/videoN.captions.json` (digits/"#1" already done).
+6. Scenes: agent 3 writes src/scripts/videoN.ts with voiceover {file: 'videoN-mix.mp3', volume: 1} and no music field.
+7. `npx tsc --noEmit`, render: `npx remotion render ID out/videoN.mp4 --browser-executable=/usr/bin/google-chrome --concurrency=2`
+   (~5 min for 55 s).
+8. Extract 12+ frames (hook, every ~4 s, drop, payoff, CTA) and `ffmpeg -i out/videoN.mp4 -af ebur128=peak=true -f null -`
+   for the reviewer (agent 6). Fix and re-render until every score ≥ 8 (max 2 rounds).
+9. Copy to videos/DATE-kebab-title.mp4, add a TOPICS.md row, commit, push to main.
+
+Fallback voice (Kokoro, free): lines to work/vN.json ("line|0.6" pauses), `python3 tools/tts.py work/vN.json work/vN am_fenrir 1.12`,
+EQ `ffmpeg -y -i work/vN.wav -af "highpass=f=90,equalizer=f=250:t=o:w=1:g=-5,equalizer=f=3200:t=o:w=1.5:g=6,equalizer=f=7500:t=o:w=1:g=4,acompressor=threshold=-20dB:ratio=3:attack=5:release=80,loudnorm=I=-16:TP=-1.5:LRA=7" -b:a 192k public/videoN-voiceover.mp3`,
+captions via tools/captions.py, original beat via tools/beat.py (music volume 0.12–0.15).
 
 ## B. The carousel (for TOMORROW 12:13)
+Briefs: agents/1 (topic + hooks) and agents/4 (copy); captions agents/5; review agents/6.
 1. Pick a different topic from the Reel (see TOPICS.md carousel pool), not used in 30 days.
 2. Write carousels/DATE-slug.json in the same shape as carousels/not-lazy.json (dark) or carousels/growing.json (light);
    alternate the two themes day to day. 6–8 slides:
@@ -64,5 +66,5 @@ N = next number, ID = PascalCase id, DATE = today in America/Edmonton.
   - Carousel: type post, shouldShareToFeed true, one image asset per slide in order with altText = the slide text,
     dueAt TOMORROW 12:13 America/Edmonton.
 - Captions: hook line, 2–5 short lines of value, a question + "👇", a save/share line, then 12–15 hashtags
-  (mix specific + medium + broad). Reel captions add "Follow for a daily level up."
+  (mix specific + medium + broad). Reel captions add "Follow for one life skill a day."
 - Free Buffer plan holds 10 scheduled posts: if create_post fails for the limit, stop and report it.
