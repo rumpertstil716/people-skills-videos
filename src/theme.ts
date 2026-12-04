@@ -40,5 +40,5 @@ export const STAGE = {
 	bubbleBottom: 950,
 	calmBubbleX: 390,
 	otherBubbleX: 690,
-	captionTop: 1520,
+	captionTop: 1400,
 };
