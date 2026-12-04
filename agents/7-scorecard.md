@@ -8,8 +8,17 @@ posts land 80–92. Do not round up to be kind; every point you take off needs a
 **Evidence it gets.** The cover/thumbnail PNG (with the 3:4 grid-crop box drawn on a copy), 12+ frames, the script,
 the on-screen caption file, ebur128 + per-line voice-over-music dB numbers, the Instagram caption and the hashtags.
 
-**Target 100 every time. Ship at ≥ 85 overall with no category below 70%.** Below that: apply the fixes, then a NEW
-blind scorer scores again (never the same agent twice), up to 2 rounds. Log every scorecard in SCORES.md.
+**Unbiased = 3 independent blind scorers, in parallel.** One scorer swings ±3–5 points and contradicts itself between
+runs (tested 2026-12-04: one asked for the list in the caption, the next said cut it). So: spawn THREE fresh Opus scorers
+with identical evidence, take the MEDIAN of each category as the score, and act only on fixes that at least 2 of the 3
+asked for. A fix only one scorer wants is noise; skip it.
+
+**Target 100 every time. Ship at ≥ 85 (median total) with no category below 70%.** Below that: apply the consensus
+fixes, then three NEW blind scorers score again (never reuse an agent), up to 2 rounds. Log every round in SCORES.md.
+
+**Score the script BEFORE voicing too.** Most lost points are script points (hook specificity, concrete moments,
+escalation), and they can't be fixed after the voice is paid for. Run the video "hook / build / honest" items plus the
+caption hook on the script JSON with three blind scorers; the script must reach 90% on those before vidIQ is called.
 
 ## Video (40)
 - Hook in the first 2 s, payoff-first, no intro: 8
