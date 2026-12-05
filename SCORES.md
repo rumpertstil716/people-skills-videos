@@ -11,3 +11,4 @@
 Carousel lesson: covers need ≤6 huge words + a visual subject; every 'instead of' slide needs a copyable line; one slide must be the quiet/deeper beat (build stuck at 6/8).
 
 Note: scores 79–82 across three single scorers = scorer noise; switched to 3 blind scorers + median from 2026-12-05.
+| 2026-12-05 | 7 Things I Learned Too Late Reel (v1) | 28 | 17 | 22 | 11 | 80 (median of 77/80/81) | 1 | render glitch at 56.9 s (fixed: concurrency 1), CTA banner overflow (fixed), hashtag dupes (fixed), caption value lines (fixed) |

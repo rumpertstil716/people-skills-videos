@@ -79,6 +79,14 @@ if t_drop is not None:
 else:
     need = int(TOTAL * SR); reps = int(np.ceil(need / mus.shape[1]))
     bed = np.concatenate([mus] * reps, axis=1)[:, :need]; fo = int(2.4 * SR); bed[:, -fo:] *= np.linspace(1, 0, fo) ** 1.5
+# level the bed: slow auto-gain so loud sections of the track never bury the voice
+_m = bed.mean(0); _w = int(1.5 * SR)
+_env = np.sqrt(np.convolve(_m ** 2, np.ones(_w) / _w, 'same')) + 1e-6
+_tgt = np.median(_env[int(5 * SR):]) if len(_env) > 6 * SR else np.median(_env)
+_g = np.clip(_tgt / _env, 10 ** (-12 / 20), 10 ** (3 / 20))
+_g = np.convolve(_g, np.ones(_w) / _w, 'same')
+_tail = int(1.2 * SR); _g[-_tail:] = np.maximum(_g[-_tail:], 1.0) if t_drop is not None else _g[-_tail:]
+bed = bed * _g
 put(bed, 0)
 if t_swell is not None:
     s0 = int(C.get('swell_src', 28.0) * SR); sw = mus[:, s0:s0 + int((TOTAL - t_swell) * SR)].copy()
@@ -144,12 +152,12 @@ g = np.zeros(N); ac = np.exp(-32 / (0.06 * SR)); rc = np.exp(-32 / (0.45 * SR));
 for i in range(0, N, 32):
     c = ac if act[i] > y else rc; y = c * y + (1 - c) * act[i]; g[i:i + 32] = y
 duck = 10 ** (-8 * g / 20)
-lvl = np.full(N, 10 ** (-4 / 20)); lvl[:int(starts[min(2, len(starts) - 1)] * SR)] = 10 ** (2 / 20)
+lvl = np.full(N, 10 ** (-6.5 / 20)); lvl[:int(starts[min(2, len(starts) - 1)] * SR)] = 10 ** (-3 / 20)
 if t_swell is not None:
     lvl[int(t_swell * SR):] = 10 ** (1 / 20)
-    if swell + 1 < len(starts): lvl[int(starts[swell + 1] * SR):] = 10 ** (-6 / 20)
+    if swell + 1 < len(starts): lvl[int(starts[swell + 1] * SR):] = 10 ** (-18 / 20)
 lvl = np.convolve(lvl, np.ones(int(0.3 * SR)) / int(0.3 * SR), 'same')
-stem = L * lvl * duck + FX * np.maximum(duck, 0.6)
+stem = L * lvl * duck + FX * np.maximum(duck, 0.35)
 sf.write(OUT + '.voice.wav', voice, SR); sf.write(OUT + '.music.wav', stem.T, SR)
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', OUT + '.voice.wav', '-af',
                 'highpass=f=70,equalizer=f=250:t=q:w=1:g=-2,equalizer=f=3500:t=q:w=1.2:g=2,equalizer=f=11000:t=q:w=1:g=1.5,'

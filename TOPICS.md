@@ -42,3 +42,4 @@
 - Small daily wins checklist
 - How confident people handle awkward moments
 - Your phone is stealing your mornings
+- 7 things I learned too late (inspired by a TikTok on advice for your late 20s; original script)

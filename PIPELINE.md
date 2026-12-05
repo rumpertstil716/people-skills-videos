@@ -34,7 +34,7 @@ N = next number, ID = PascalCase id, DATE = today in America/Edmonton.
 5. Captions: `cp work/vN.cap.json src/scripts/videoN.captions.json` (digits/"#1" already done).
 6. Scenes: agent 3 writes src/scripts/videoN.ts with voiceover {file: 'videoN-mix.mp3', volume: 1} and no music field.
 7. `npx tsc --noEmit`, render: `npx remotion render ID out/videoN.mp4 --browser-executable=/usr/bin/google-chrome --concurrency=2`
-   (~5 min for 55 s).
+   (~5 min for 55 s). Use --concurrency=1 for the final render: concurrency 2 once produced a tiled, corrupted frame (2026-12-05). Then scan the MP4 for broken frames before posting.
 8. Extract 12+ frames (hook, every ~4 s, drop, payoff, CTA) and `ffmpeg -i out/videoN.mp4 -af ebur128=peak=true -f null -`
    for the reviewer (agent 6). Fix and re-render until every score ≥ 8 (max 2 rounds).
 8b. Cover: render the cover still (`npx remotion still ID out/videoN-cover.png --frame=<last frame - 10>`), draw the
